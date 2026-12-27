@@ -4,7 +4,7 @@ This plugin connects Claude Code to Cove. It adds four hooks, one command (`/cov
 
 | Hook | Command | What it does |
 |---|---|---|
-| SessionStart | `cove hook session-start` | Checks the server and starts `cove serve` in the background in local mode. Shows a one-time welcome. |
+| SessionStart | `cove hook session-start` | Checks the server and starts `cove serve` in the background in local mode. Shows a one-time welcome. Gives the agent short notes on your own recent sessions in the repo; `COVE_RECALL_RECENT_WORK=0` turns them off. |
 | UserPromptSubmit | `cove hook prompt` (3 s) | Adds up to 3 matching decisions and 3 lessons to the prompt. Recall has a 1.5 s budget. |
 | PostToolUseFailure | `cove hook tool-failure` (3 s) | When a Bash or PowerShell command fails, recalls with the command and the tail of its error, and adds up to 2 clearly matching lessons next to the error. Each lesson shows once per session. |
 | Stop | `cove hook stop` (10 s) | After at least 2 new replies, scrubs the new part of the session on this machine and queues it for lesson extraction. |
